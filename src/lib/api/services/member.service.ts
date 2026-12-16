@@ -1,4 +1,5 @@
 import apiClient from '@/lib/api/client';
+import publicClient from '@/lib/api/publicClient';
 import { ENDPOINTS } from '@/lib/api/endpoints';
 import type { Member, CreateMemberRequest, UpdateMemberRequest, GenealogyNode, AnalysisData, AccountDetails, ForgotPasswordRequest, AddRootsRequest, AddStoreInfoRequest, AddAccountDetailsRequest, ChangePasswordRequest, TransferFundsRequest, BuyPackageRequest } from '@/lib/types/member.types';
 
@@ -85,7 +86,11 @@ export const memberService = {
   },
 
   forgotPassword: async (payload: ForgotPasswordRequest): Promise<unknown> => {
-    const { data } = await apiClient.post(ENDPOINTS.MEMBERS.FORGOT_PASSWORD, payload);
+    const { data } = await publicClient.post(
+      ENDPOINTS.MEMBERS.FORGOT_PASSWORD,
+      null,
+      { params: { username: payload.username } },
+    );
     return data.data;
   },
 
